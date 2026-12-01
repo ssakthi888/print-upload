@@ -22,9 +22,6 @@
   <h2>Upload to Print</h2>
   <p class="note">PDF or Word files, printed on A4. Maximum 20 MB.</p>
 
-  <label>Access code
-    <input type="password" id="code" autocomplete="off">
-  </label>
   <label>File
     <input type="file" id="file" accept=".pdf,.doc,.docx">
   </label>
@@ -46,9 +43,9 @@ async function send() {
   const btn = document.getElementById("btn");
   const msg = document.getElementById("msg");
   const file = document.getElementById("file").files[0];
-  const code = document.getElementById("code").value;
+  const code = decodeURIComponent(location.hash.slice(1));
 
-  if (!code) { show("Enter the access code", false); return; }
+  if (!code) { show("Please scan the QR code at the printer to open this page", false); return; }
   if (!file) { show("Choose a file first", false); return; }
 
   const fd = new FormData();
